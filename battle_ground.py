@@ -332,15 +332,15 @@ def victory(player: Player, enemy: Enemy):
     print()
 
     # Display the defeated enemy's name.
-    print(...)
+    print(enemy.name)
 
     # Generate a random reward from 5 through 10 gold.
-    gold = ...
+    gold = random.randint(5, 10)
 
-    print(...)
+    print(gold)
 
     # Add the reward to the player's money.
-    player.money += ...
+    player.money += gold
 
 
 #######################################################
@@ -375,14 +375,14 @@ def battle(player: Player):
 
     # Create the enemy for this battle.
     enemy = Enemy(
-        name=...,
-        health=...,
-        min_damage=...,
-        max_damage=...
+        name="Clarg'ar",
+        health=6,
+        min_damage=1,
+        max_damage=3
     )
 
     # Ask the player whether they want to fight or run.
-    fight_run_choice = ...
+    fight_run_choice = input(FIGHT_RUN_MESSAGE)
 
     # Start by assuming that the fight is still going
     # and that there is no winner yet.
@@ -393,22 +393,22 @@ def battle(player: Player):
     while not fights_over:
 
         # Choice "1" means fight.
-        if ...:
+        if fight_run_choice == 1:
 
             # Play one RPS round.
-            rps_outcome = ...
+            rps_outcome = rps(player, enemy)
 
             # Apply damage based on the outcome.
-            ...
+            handle_outcome(rps_outcome, player, enemy)
 
         # Choice "2" means run.
-        elif ...:
+        elif fight_run_choice == 2:
 
             # Display the flee message.
-            ...
+            flee()
 
             # End the battle loop.
-            fights_over = ...
+            fights_over = True
             break
 
         # Check whether either character has reached zero health.
