@@ -51,19 +51,19 @@ def check_if_win_or_dead(
     # If the enemy has no health left,
     # the player won.
     # HINT: look at what attributes the enemy has
-    if ...:
-        fights_over = ...
-        winner = ...
+    if enemy.health <= 0:
+        fights_over = True
+        winner = "player"
 
     # Otherwise, if the player has no health left,
     # the enemy won.
     # HINT: look at what attributes the player has
-    elif ...:
-        fights_over = ...
-        winner = ...
+    elif player.health <= 0:
+        fights_over = True
+        winner = "enemy"
 
     # Return BOTH values as a tuple.
-    return ..., ...
+    return fights_over, winner
 
 
 def fight_or_run(player: Player, enemy: Enemy) -> str:
@@ -96,17 +96,17 @@ def fight_or_run(player: Player, enemy: Enemy) -> str:
     # Replace ~ENEMYNAME~ with the enemy's name.
     # Replace ~HEALTH~ with the player's current health as a string.
     # my_string.replace("old text", "new text")
-    fight_message = ...
-    fight_message = ...
+    fight_message = fight_message.replace("~ENEMYNAME~", enemy.name)
+    fight_message = fight_message.replace("~HEALTH~", str(player.health))
 
     # Ask the player whether they want to fight or run.
-    fight_run_choice = ...
+    fight_run_choice = input(fight_message)
 
     # Validate the player's choice.
-    while ...:
-        fight_run_choice = ...
+    while fight_run_choice not in VALID_FIGHT_RUN_CHOICES:
+        fight_run_choice = FIGHT_RUN_REPEAT_MESSAGE
 
-    return ...
+    return fight_run_choice
 
 
 def determine_rps_winner(
@@ -136,8 +136,8 @@ def determine_rps_winner(
 
     # RPS_MAP converts the numbers 1, 2, and 3
     # into the words Rock, Paper, and Scissors.
-    player_choice_text = RPS_MAP[...]
-    enemy_choice_text = RPS_MAP[...]
+    player_choice_text = RPS_MAP[player_rps_choice]
+    enemy_choice_text = RPS_MAP[enemy_rps_choice]
 
     print()
     print(f"You picked: {player_choice_text}")
@@ -145,26 +145,26 @@ def determine_rps_winner(
     print()
 
     # If both choices are the same, it is a draw.
-    if ...:
+    if player_choice_text == enemy_choice_text:
         print(f"You both chose {player_choice_text}")
-        return ...
+        return 3
 
     # Otherwise, check all three ways the player can win.
     elif (
         # Rock beats Scissors
-        (...)
+        (player_choice_text == 1 and enemy_choice_text == 3)
         or
         # Paper beats Rock
-        (...)
+        (player_choice_text == 2 and enemy_choice_text == 1)
         or
         # Scissors beat Paper
-        (...)
+        (player_choice_text == 3 and enemy_choice_text == 2)
     ):
         print(
             f"You win! {player_choice_text} "
             f"beats {enemy_choice_text}"
         )
-        return ...
+        return 1
 
     # If it was not a draw and the player did not win,
     # the enemy must have won.
@@ -173,7 +173,7 @@ def determine_rps_winner(
             f"You lose! {enemy_choice_text} "
             f"beats {player_choice_text}"
         )
-        return ...
+        return 2
 
 
 def handle_outcome(
@@ -207,12 +207,12 @@ def handle_outcome(
 
     # Outcome 1 means the player won the RPS round.
     # HINT: rps_outcome is an integer: 1 = player wins, 2 = enemy wins, 3 = draw.
-    if ...:
+    if rps_outcome == 1:
 
         # Generate damage using the player's damage range.
         dmg_amount = random.randint(
-            ...,
-            ...
+            player.min_damage,
+            player.max_damage
         )
 
         print(f"You deal {dmg_amount} damage to the enemy!")
