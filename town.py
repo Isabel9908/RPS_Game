@@ -52,7 +52,7 @@ def display_stats(player: Player):
     #
     # HINT:
     # Use "or" to check the player's item attributes.
-    if player.has_crown or player.has_paper_armor or player.has_sharpened_scissors or player.has_weighted_rock:
+    if (player.has_crown or player.has_paper_armor or player.has_sharpened_scissors or player.has_weighted_rock):
         print("\nINVENTORY:")
 
         # Check each item separately.
@@ -61,13 +61,13 @@ def display_stats(player: Player):
         if player.has_weighted_rock:
             print("- Weighted Rock")
 
-        if ...:
+        if player.has_paper_armor:
             print("- Paper Armor")
 
-        if ...:
+        if player.has_sharpened_scissors:
             print("- Sharpened Scissors")
 
-        if ...:
+        if player.has_crown:
             print("- Crown of the Three Hands")
 
     # Pause before returning to the town menu.
