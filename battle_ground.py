@@ -420,6 +420,22 @@ def battle(player: Player):
         player: The Player object representing the current player.
     """
 
+    # Choose the player or the pet as the active fighter.
+    if player.is_using_pet and player.pet is not None:
+        active_fighter = player.pet
+    else:
+        active_fighter = player
+
+    # If the player was defeated in an earlier battle, use the pet.
+    if player.health <= 0 and player.pet is not None:
+        player.is_using_pet = True
+        player.money = 0
+        active_fighter = player.pet
+
+    if active_fighter is player.pet and active_fighter.health <= 0:
+        print("Your pet has been defeated.")
+        defeat()
+
     # Create the enemy for this battle.
     enemy = Enemy(
         name="Clarg'ar",
@@ -446,7 +462,7 @@ def battle(player: Player):
     """)
 
     # Ask the player whether they want to fight or run.
-    fight_run_choice = fight_or_run(player, enemy)
+    fight_run_choice = fight_or_run(active_fighter, enemy)
 
     # ASCIII for swoard 
     if fight_run_choice == "1":
@@ -488,10 +504,25 @@ def battle(player: Player):
         if fight_run_choice == "1":
 
             # Play one RPS round.
-            rps_outcome = rps(player, enemy)
+            rps_outcome = rps(active_fighter, enemy)
 
             # Apply damage based on the outcome.
-            handle_outcome(rps_outcome, player, enemy)
+            handle_outcome(rps_outcome, active_fighter, enemy)
+
+            # If the player falls, their pet takes over the battle.
+            if active_fighter is player and player.health <= 0:
+                if player.pet is None:
+                    defeat()
+                print("Your pet steps in to continue the fight!")
+                player.is_using_pet = True
+                player.money = 0
+                active_fighter = player.pet
+                print(f"{active_fighter.name} has {active_fighter.health} health remaining.")
+
+            # If the pet is defeated, the game is over.
+            elif active_fighter is player.pet and active_fighter.health <= 0:
+                print("Your pet has been defeated.")
+                defeat()
 
         # Choice "2" means run.
         elif fight_run_choice == "2":
@@ -504,7 +535,7 @@ def battle(player: Player):
             break
 
         # Check whether either character has reached zero health.
-        fights_over, winner = check_if_win_or_dead(player, enemy)
+        fights_over, winner = check_if_win_or_dead(active_fighter, enemy)
 
         # Pause between rounds if the battle is still going.
         if not fights_over:
@@ -512,7 +543,30 @@ def battle(player: Player):
 
     # Handle the final result.
     if winner == "enemy":
-        defeat()
+        if active_fighter is player and player.pet is not None:
+            print("Your pet steps in to continue the fight!")
+            player.is_using_pet = True
+            player.money = 0
+            active_fighter = player.pet
+            if active_fighter.health <= 0:
+                print("Your pet has been defeated.")
+                defeat()
+            # Continue this same battle using the pet.
+            fights_over = False
+            while not fights_over:
+                rps_outcome = rps(active_fighter, enemy)
+                handle_outcome(rps_outcome, active_fighter, enemy)
+                fights_over, winner = check_if_win_or_dead(active_fighter, enemy)
+                if not fights_over:
+                    input("Press Enter to continue...")
+            if winner == "enemy":
+                print("Your pet has been defeated.")
+                defeat()
+            elif winner == "player":
+                victory(player, enemy)
+        else:
+            print("Your pet has been defeated.") if active_fighter is player.pet else None
+            defeat()
 
     elif winner == "player":
         victory(player, enemy)

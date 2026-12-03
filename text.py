@@ -4,6 +4,11 @@ from constants import (
     PAPER_PRICE,
     SCISSORS_PRICE,
     CROWN_PRICE,
+    PET_PRICE,
+    PET_TREAT_PRICE,
+    SHINY_COLLAR_PRICE,
+    PET_ARMOR_PRICE,
+    PET_GLASSES_PRICE,
 )
 
 ###############################################
@@ -183,6 +188,11 @@ Enter "1" for Weighted Rock             - {ROCK_PRICE} gold
 Enter "2" for Paper Armor               - {PAPER_PRICE} gold
 Enter "3" for Sharpened Scissors        - {SCISSORS_PRICE} gold
 Enter "4" for Crown of the Three Hands  - {CROWN_PRICE} gold
+Enter "6" for a puppy or kitten         - {PET_PRICE} gold
+Enter "7" for a pet treat              - {PET_TREAT_PRICE} gold
+Enter "8" for a shiny collar           - {SHINY_COLLAR_PRICE} gold
+Enter "9" for pet armor                - {PET_ARMOR_PRICE} gold
+Enter "10" for cool pet glasses        - {PET_GLASSES_PRICE} gold
 
 Enter "5" to leave the shop
 
@@ -194,6 +204,11 @@ VALID_STORE_CHOICES = [
     "3",
     "4",
     "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
 ]
 
 STORE_REPEAT_MESSAGE = """\
@@ -203,6 +218,11 @@ Enter "1" for Weighted Rock
 Enter "2" for Paper Armor
 Enter "3" for Sharpened Scissors
 Enter "4" for Crown of the Three Hands
+Enter "6" for a puppy or kitten
+Enter "7" for a pet treat
+Enter "8" for a shiny collar
+Enter "9" for pet armor
+Enter "10" for cool pet glasses
 Enter "5" to leave the shop
 
 """
