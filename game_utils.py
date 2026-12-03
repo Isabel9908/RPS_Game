@@ -19,6 +19,10 @@ class Player:
         self.has_sharpened_scissors = False
         self.has_crown = False
 
+        # Pet-related state. A pet is created when one is purchased.
+        self.pet = None
+        self.is_using_pet = False
+
     def take_damage(self, dmg:int):
         self.health -= dmg
 
@@ -55,3 +59,26 @@ class Enemy:
     
     def take_damage(self, dmg:int):
         self.health -= dmg
+
+
+
+class Pet:
+    """A companion that can fight after the player is defeated."""
+
+    def __init__(self, name: str, max_health: int, min_damage: int, max_damage: int):
+        self.name = name
+        self.max_health = max_health
+        self.health = max_health
+        self.min_damage = min_damage
+        self.max_damage = max(max_damage, min_damage)
+        self.has_treat = False
+        self.has_shiny_collar = False
+        self.has_pet_armor = False
+        self.has_pet_glasses = False
+        self.grown_up = False
+
+    def take_damage(self, dmg: int):
+        self.health -= dmg
+
+    def refill_health(self):
+        self.health = self.max_health

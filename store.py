@@ -4,7 +4,7 @@
 # Do not change the provided function names or parameters.
 # ============================================================
 
-from game_utils import Player
+from game_utils import Player, Pet
 from text import (
     STORE_MESSAGE,
     VALID_STORE_CHOICES,
@@ -18,6 +18,11 @@ from constants import (
     SCISSORS_PRICE,
     SCISSORS_MAX_DAMAGE_BONUS,
     CROWN_PRICE,
+    PET_PRICE,
+    PET_TREAT_PRICE,
+    SHINY_COLLAR_PRICE,
+    PET_ARMOR_PRICE,
+    PET_GLASSES_PRICE,
 )
 
 
@@ -266,6 +271,98 @@ def shop(player: Player):
                 print("You do not have enough gold.")
 
         # ----------------------------------------------------
+        # CHOICE 6: BUY A PUPPY OR KITTEN
+        # ----------------------------------------------------
+        elif player_store_choice == "6":
+            if player.pet is not None:
+                print("You already have a pet!")
+            elif player.money >= PET_PRICE:
+                pet_choice = input("Would you like a puppy or a kitten? Enter 1 for puppy or 2 for kitten: ")
+                while pet_choice not in ("1", "2"):
+                    pet_choice = input("Please enter 1 for puppy or 2 for kitten: ")
+                pet_name = "Puppy" if pet_choice == "1" else "Kitten"
+                # Pet stats are set below the player's starting stats.
+                pet_health = max(1, player.max_health // 2)
+                pet_min_damage = max(0, player.min_damage - 1)
+                pet_max_damage = max(pet_min_damage, player.max_damage // 2)
+                player.pay_gold(PET_PRICE)
+                player.pet = Pet(pet_name, pet_health, pet_min_damage, pet_max_damage)
+                print("You now have a cute companion to explore and fight!")
+            else:
+                print("You do not have enough gold.")
+
+        # ----------------------------------------------------
+        # CHOICE 7: PET TREAT
+        # ----------------------------------------------------
+        elif player_store_choice == "7":
+            if player.pet is None:
+                print("You need to purchase a pet first.")
+            elif player.pet.has_treat:
+                print("You already bought a treat for your pet!")
+            elif player.money >= PET_TREAT_PRICE:
+                player.pay_gold(PET_TREAT_PRICE)
+                player.pet.has_treat = True
+                player.pet.grown_up = True
+                player.pet.min_damage += 2
+                player.pet.max_damage += 2
+                print("Your pet is now grown up and has a higher attack damage.")
+            else:
+                print("You do not have enough gold.")
+
+        # ----------------------------------------------------
+        # CHOICE 8: SHINY COLLAR
+        # ----------------------------------------------------
+        elif player_store_choice == "8":
+            if player.pet is None:
+                print("You need to purchase a pet first.")
+            elif player.pet.has_shiny_collar:
+                print("You already bought a shiny collar!")
+            elif player.money >= SHINY_COLLAR_PRICE:
+                player.pay_gold(SHINY_COLLAR_PRICE)
+                player.pet.has_shiny_collar = True
+                if player.pet.has_shiny_collar and player.pet.has_pet_glasses:
+                    print("Your pet looks the coolest pet in the world of Ur")
+                else:
+                    print("Your pet is almost the coolest in all the land")
+            else:
+                print("You do not have enough gold.")
+
+        # ----------------------------------------------------
+        # CHOICE 9: PET ARMOR
+        # ----------------------------------------------------
+        elif player_store_choice == "9":
+            if player.pet is None:
+                print("You need to purchase a pet first.")
+            elif player.pet.has_pet_armor:
+                print("You already bought pet armor!")
+            elif player.money >= PET_ARMOR_PRICE:
+                player.pay_gold(PET_ARMOR_PRICE)
+                player.pet.has_pet_armor = True
+                player.pet.max_health += 4
+                player.pet.health += 4
+                print("Your pets health has gone up by 4.")
+            else:
+                print("You do not have enough gold.")
+
+        # ----------------------------------------------------
+        # CHOICE 10: COOL PET GLASSES
+        # ----------------------------------------------------
+        elif player_store_choice == "10":
+            if player.pet is None:
+                print("You need to purchase a pet first.")
+            elif player.pet.has_pet_glasses:
+                print("You already bought cool pet glasses!")
+            elif player.money >= PET_GLASSES_PRICE:
+                player.pay_gold(PET_GLASSES_PRICE)
+                player.pet.has_pet_glasses = True
+                if player.pet.has_shiny_collar and player.pet.has_pet_glasses:
+                    print("Your pet looks the coolest pet in the world of Ur")
+                else:
+                    print("Your pet is almost the coolest in all the land")
+            else:
+                print("You do not have enough gold.")
+
+        # ----------------------------------------------------
         # CHOICE 5: LEAVE
         # ----------------------------------------------------
         elif player_store_choice == "5":
@@ -275,3 +372,4 @@ def shop(player: Player):
         # Pause only if the player is staying in the store.
         if still_shopping:
             input("Press Enter to continue...")
+

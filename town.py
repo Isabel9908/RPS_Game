@@ -47,12 +47,16 @@ def display_stats(player: Player):
     print(f"Health:     {player.health}")
     print(f"Min Damage: {player.min_damage}")
     print(f"Max Damage: {player.max_damage}")
+    if player.pet is not None:
+        print(f"Pet:        {player.pet.name}")
+        print(f"Pet Health: {player.pet.health}/{player.pet.max_health}")
+        print(f"Pet Damage: {player.pet.min_damage}-{player.pet.max_damage}")
 
     # Only display INVENTORY if the player owns at least one item.
     #
     # HINT:
     # Use "or" to check the player's item attributes.
-    if (player.has_crown or player.has_paper_armor or player.has_sharpened_scissors or player.has_weighted_rock):
+    if (player.has_crown or player.has_paper_armor or player.has_sharpened_scissors or player.has_weighted_rock or player.pet is not None):
         print("\nINVENTORY:")
 
         # Check each item separately.
@@ -69,6 +73,17 @@ def display_stats(player: Player):
 
         if player.has_crown:
             print("- Crown of the Three Hands")
+
+        if player.pet is not None:
+            print(f"- {player.pet.name}")
+            if player.pet.has_treat:
+                print("  - Pet Treat (grown up)")
+            if player.pet.has_shiny_collar:
+                print("  - Shiny Collar")
+            if player.pet.has_pet_armor:
+                print("  - Pet Armor")
+            if player.pet.has_pet_glasses:
+                print("  - Cool Pet Glasses")
 
     # Pause before returning to the town menu.
     input("\nPress Enter to continue...")

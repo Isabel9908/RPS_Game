@@ -102,6 +102,8 @@ def rest(player: Player):
                 # Restore the player's health to full.
                 # HINT: Look at the methods available in the Player class.
                 player.refill_health()
+                if player.pet is not None:
+                    player.pet.refill_health()
 
                 print("You stay the night at the inn.")
                 print("Your health is back to full!")
