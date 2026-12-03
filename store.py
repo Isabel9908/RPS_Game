@@ -111,10 +111,8 @@ def shop(player: Player):
       |      | o        |                       |
       |      |          |                       |
       |______|__________|_______________________|
-      |  []  []  []  []  []  []  []  []  []  [] |
-      |_________________________________________|
-          |   |   |   |   |   |   |   |   |
-      ____|___|___|___|___|___|___|___|___|______
+      
+          
     """)
 
 
@@ -155,6 +153,18 @@ def shop(player: Player):
                 player.update_min_dmg(ROCK_MIN_DAMAGE_BONUS)
 
                 print("You bought a Weighted Rock!")
+
+                # ACIII for rock
+                print(r"""
+                       _____
+                    _/      \__
+                   /  \  .      \
+                  |    \    .    |
+                  |  .   \       |
+                   \      \  .  /
+                    \__________/
+                """)
+
                 print(
                     f"Your minimum damage has increased to "
                     f"{player.min_damage}."
@@ -183,6 +193,19 @@ def shop(player: Player):
                 player.update_max_health(PAPER_MAX_HEALTH_BONUS)
 
                 print("You bought Paper Armor!")
+
+                # ASCIII for paper
+                print(r"""
+                      _______________
+                     |               |
+                     |  __________   |
+                     |  __________   |
+                     |  __________   |
+                     |  ______       |
+                     |               |
+                     |_______________|
+                """)
+
                 print(
                     f"Your max health has increased to "
                     f"{player.max_health}."
@@ -210,6 +233,25 @@ def shop(player: Player):
                 player.update_max_dmg(SCISSORS_MAX_DAMAGE_BONUS)
 
                 print("You bought Sharpened Scissors!")
+
+                # ASCIII for scissors
+                print(r"""
+                         \           /
+                          \         /
+                           \       /
+                            \     /
+                             \   /
+                              \ /
+                               X
+                              / \
+                             /   \
+                            /     \
+                           /       \
+                         /   \     /  \
+                        |     |   |    |
+                         \___/     \___/
+                        """)
+
                 print(
                     f"Your maximum damage has increased to "
                     f"{player.max_damage}."

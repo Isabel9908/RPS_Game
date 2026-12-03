@@ -61,11 +61,59 @@ def display_stats(player: Player):
         if player.has_weighted_rock:
             print("- Weighted Rock")
 
+            #ASCIII for rock
+            if player.has_weighted_rock:
+
+             print(r"""
+                                    _____
+                                 _/      \__
+                                /  \  .      \
+                               |    \    .    |
+                               |  .   \       |
+                                \      \  .  /
+                                 \__________/
+                             """)   
+        
+
         if player.has_paper_armor:
             print("- Paper Armor")
 
+            # ASCIII for paper
+            if player.has_paper_armor:
+                
+                print(r"""
+                          _______________
+                         |               |
+                         |  __________   |
+                         |  __________   |
+                         |  __________   |
+                         |  ______       |
+                         |               |
+                         |_______________|
+                     """)
+
         if player.has_sharpened_scissors:
             print("- Sharpened Scissors")
+
+            # ASCIII for scissors
+            if player.has_sharpened_scissors:
+
+                print(r"""
+                                         \           /
+                                          \         /
+                                           \       /
+                                            \     /
+                                             \   /
+                                              \ /
+                                               X
+                                              / \
+                                             /   \
+                                            /     \
+                                           /       \
+                                         /   \     /  \
+                                        |     |   |    |
+                                         \___/     \___/
+                                        """)
 
         if player.has_crown:
             print("- Crown of the Three Hands")

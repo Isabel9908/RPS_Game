@@ -68,10 +68,7 @@ def rest(player: Player):
          |      | |     |  |     | |     | |         |
          |      | |_____|  |     | |_____| |         |
          |______|__________|_____|_________|_________|
-          /                                        \
-         /__________________________________________\
-            ||       ||                 ||       ||
-          __||_______||_________________||_______||__
+          
     """)
 
 
@@ -104,11 +101,27 @@ def rest(player: Player):
                 player.refill_health()
 
                 print("You stay the night at the inn.")
+
+                # ASCIII for bed
+                print(r"""
+                             z
+                         z
+                     z
+                 ________
+                /        \___________________
+                |________|___________________|
+                |____________________________|
+                |                            |
+               _|                            |_
+            """)
+
+
                 print("Your health is back to full!")
 
             else:
                 print("You don't have enough gold to rest here!")
                 print("You leave the inn.")
+
 
                 # End the inn loop.
                 is_player_inning = False
@@ -116,6 +129,20 @@ def rest(player: Player):
         # Choice "2" means the player wants to leave.
         elif player_inn_choice == "2":
             print("You leave the inn.")
+
+            # ASCIII for exit door
+            print(r"""
+                         _____________________
+                        |        EXIT         |
+                        |                     |
+                        |                     |
+                        |                     |
+                        | o                   |
+                        |                     |
+                        |                     |
+                        |                     |
+                        |_____________________|
+                     """)
 
             # End the inn loop.
             is_player_inning = False

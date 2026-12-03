@@ -144,6 +144,50 @@ def determine_rps_winner(
     print(f"They picked: {enemy_choice_text}")
     print()
 
+    # ACIII for rock
+    if player_rps_choice == 1:
+        print(r"""
+          ______
+        _/      \__
+       /  \  .      \
+      |    \    .    |
+      |  .   \       |
+       \      \  .  /
+        \__________/
+    """)
+
+    # ACIII for paper
+    if player_rps_choice == 2:
+        print(r"""
+         _______________
+        |               |
+        |  __________   |
+        |  __________   |
+        |  __________   |
+        |  ______       |
+        |               |
+        |_______________|
+        """)
+
+    # ASCIII for scissors
+    if player_rps_choice == 3:
+        print(r"""
+                \           /
+                 \         /
+                  \       /
+                   \     /
+                    \   /
+                     \ /
+                      X
+                     / \
+                    /   \
+                   /     \
+                  /       \
+                /  \     /  \
+               |    |   |    |
+                \__/     \__/
+            """)
+
     # If both choices are the same, it is a draw.
     if player_rps_choice == enemy_rps_choice:
         print(f"You both chose {player_choice_text}")
