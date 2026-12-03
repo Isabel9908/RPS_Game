@@ -181,6 +181,9 @@ def handle_outcome(
     player: Player,
     enemy: Enemy
 ):
+
+
+    
     """
     Apply damage based on the result of a Rock-Paper-Scissors round.
 
@@ -381,8 +384,53 @@ def battle(player: Player):
         max_damage=3
     )
 
+    # ASCIII for enemy
+    print(r"""
+          .--------.
+       _/   >    <  \_
+      /  \  ______  /  \
+     |    \/      \/    |
+     |    |  !!!  |     |
+     |    |_______|     |
+      \___/|      |\____/
+         / |      | \
+    ____/  |      |  \____
+   /       |      |       \
+  /________|      |________\
+       /   |      |   \
+      /____|______|____\
+    """)
+
     # Ask the player whether they want to fight or run.
     fight_run_choice = fight_or_run(player, enemy)
+
+    # ASCIII for swoard 
+    if fight_run_choice == "1":
+        print(r"""
+       /\                 /\
+      /  \               /  \
+     / /\ \             / /\ \
+    / /  \ \           / /  \ \
+   / /    \ \         / /    \ \
+  / /      \ \       / /      \ \
+ / /        \ \     / /        \ \
+/ /          \ \   / /          \ \
+\ \           \ \ / /           / /
+ \ \           \ X /           / /
+  \ \         / / \ \         / /
+   \ \       / /   \ \       / /
+    \ \     / /     \ \     / /
+     \ \   / /       \ \   / /
+      \ \ / /         \ \ / /
+       \ X /           \ X /
+        ||               ||
+      ==||==           ==||==
+        ||               ||
+       [==]             [==]
+       [==]             [==]
+        ||               ||
+       /__\             /__\
+        """)
 
     # Start by assuming that the fight is still going
     # and that there is no winner yet.

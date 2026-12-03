@@ -21,6 +21,7 @@ from constants import (
 )
 
 
+
 def shop(player: Player):
     """
     Allow the player to visit the store and purchase items.
@@ -84,6 +85,38 @@ def shop(player: Player):
     Args:
         player: The Player object representing the current player.
     """
+
+    # ASCII for store
+    print(r"""
+                 _____________________
+                /______________________\
+               /________________________\
+              |          STORE           |
+       _______|__________________________|______
+      |  []  []  []  []  []  []  []  []  []  [] |
+      |=========================================|
+      |    /  /  /  /  /  /  /  /  /  /  /  /   |
+      |___/__/__/__/__/__/__/__/__/__/__/__/____|
+      |                                         |
+      |   _____________       _____________     |
+      |  |             |     |             |    |
+      |  |   .-----.   |     |   .-----.   |    |
+      |  |   |     |   |     |   |     |   |    |
+      |  |   |     |   |     |   |     |   |    |
+      |  |___|_____|___|     |___|_____|___|    |
+      |                                         |
+      |       __________                        |
+      |      |          |                       |
+      |      |          |                       |
+      |      | o        |                       |
+      |      |          |                       |
+      |______|__________|_______________________|
+      |  []  []  []  []  []  []  []  []  []  [] |
+      |_________________________________________|
+          |   |   |   |   |   |   |   |   |
+      ____|___|___|___|___|___|___|___|___|______
+    """)
+
 
     # Keep displaying the store until the player chooses to leave
     # or purchases the crown.
@@ -202,6 +235,22 @@ def shop(player: Player):
 
                 # The crown is the game's win condition.
                 player.has_crown = True
+
+                # ASCIII for crown
+                print(r"""
+              /\       /\       /\
+             /  \     /  \     /  \
+            /    \   /    \   /    \
+           /      \/        \/      \
+          /                          \
+         /___________________________\
+         |     .      .      .       |
+         |    / \    / \    / \      |
+         |   /___\  /___\  /___\     |
+         |___________________________|
+          \                         /
+           \_______________________/
+                """)           
 
                 print("You bought the Crown of the Three Hands!")
                 print(
