@@ -467,30 +467,15 @@ def battle(player: Player):
     # ASCIII for swoard 
     if fight_run_choice == "1":
         print(r"""
-       /\                 /\
-      /  \               /  \
-     / /\ \             / /\ \
-    / /  \ \           / /  \ \
-   / /    \ \         / /    \ \
-  / /      \ \       / /      \ \
- / /        \ \     / /        \ \
-/ /          \ \   / /          \ \
-\ \           \ \ / /           / /
- \ \           \ X /           / /
-  \ \         / / \ \         / /
-   \ \       / /   \ \       / /
-    \ \     / /     \ \     / /
-     \ \   / /       \ \   / /
-      \ \ / /         \ \ / /
-       \ X /           \ X /
-        ||               ||
-      ==||==           ==||==
-        ||               ||
-       [==]             [==]
-       [==]             [==]
-        ||               ||
-       /__\             /__\
-        """)
+                     /\      /\
+                    /  \    /  \
+                    \  /    \  /
+                     \/      \/
+                     ||      ||
+                   ==||==  ==||==
+                    [==]    [==]
+                     /_\     /_\
+                """)
 
     # Start by assuming that the fight is still going
     # and that there is no winner yet.
