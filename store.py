@@ -93,7 +93,7 @@ def shop(player: Player):
 
     # ASCII for store
     print(r"""
-                 ______________________
+                 _____________________
                 /______________________\
                /________________________\
               |          STORE           |
@@ -116,8 +116,10 @@ def shop(player: Player):
       |      | o        |                       |
       |      |          |                       |
       |______|__________|_______________________|
-      
-          
+      |  []  []  []  []  []  []  []  []  []  [] |
+      |_________________________________________|
+          |   |   |   |   |   |   |   |   |
+      ____|___|___|___|___|___|___|___|___|______
     """)
 
 
@@ -158,18 +160,6 @@ def shop(player: Player):
                 player.update_min_dmg(ROCK_MIN_DAMAGE_BONUS)
 
                 print("You bought a Weighted Rock!")
-
-                # ACIII for rock
-                print(r"""
-                       _____
-                    _/      \__
-                   /  \  .      \
-                  |    \    .    |
-                  |  .   \       |
-                   \      \  .  /
-                    \__________/
-                """)
-
                 print(
                     f"Your minimum damage has increased to "
                     f"{player.min_damage}."
@@ -198,19 +188,6 @@ def shop(player: Player):
                 player.update_max_health(PAPER_MAX_HEALTH_BONUS)
 
                 print("You bought Paper Armor!")
-
-                # ASCIII for paper
-                print(r"""
-                      _______________
-                     |               |
-                     |  __________   |
-                     |  __________   |
-                     |  __________   |
-                     |  ______       |
-                     |               |
-                     |_______________|
-                """)
-
                 print(
                     f"Your max health has increased to "
                     f"{player.max_health}."
@@ -238,25 +215,6 @@ def shop(player: Player):
                 player.update_max_dmg(SCISSORS_MAX_DAMAGE_BONUS)
 
                 print("You bought Sharpened Scissors!")
-
-                # ASCIII for scissors
-                print(r"""
-                         \           /
-                          \         /
-                           \       /
-                            \     /
-                             \   /
-                              \ /
-                               X
-                              / \
-                             /   \
-                            /     \
-                           /       \
-                         /   \     /  \
-                        |     |   |    |
-                         \___/     \___/
-                        """)
-
                 print(
                     f"Your maximum damage has increased to "
                     f"{player.max_damage}."
@@ -285,15 +243,19 @@ def shop(player: Player):
 
                 # ASCIII for crown
                 print(r"""
-                             /\  /\  /\
-                            /  \/  \/  \
-                           /____________\
-                          |   .  .  .    |
-                          |   /\ /\ /\   |
-                          |  /_\/\/_\/   |
-                          |______________|
-                          \______________/
-                    """)         
+              /\       /\       /\
+             /  \     /  \     /  \
+            /    \   /    \   /    \
+           /      \/        \/      \
+          /                          \
+         /___________________________\
+         |     .      .      .       |
+         |    / \    / \    / \      |
+         |   /___\  /___\  /___\     |
+         |___________________________|
+          \                         /
+           \_______________________/
+                """)           
 
                 print("You bought the Crown of the Three Hands!")
                 print(
@@ -410,4 +372,3 @@ def shop(player: Player):
         # Pause only if the player is staying in the store.
         if still_shopping:
             input("Press Enter to continue...")
-

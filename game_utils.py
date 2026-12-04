@@ -20,7 +20,7 @@ class Player:
         self.has_crown = False
 
         # Pet-related state. A pet is created when one is purchased.
-        self.pet = None
+        self.pet: Pet | None = None
         self.is_using_pet = False
 
     def take_damage(self, dmg:int):
