@@ -174,11 +174,26 @@ def chose_what_to_do(player: Player) -> str:
     # my_string.replace("old text", "new text")
     main_message = MAIN_SCREEN.replace("~PLAYERNAME~", player.name)
 
+    # Access to Final Boss 
+    has_beast_access = (
+    player.has_weighted_rock
+    and player.has_paper_armor
+    and player.has_sharpened_scissors
+    )
+
+    if has_beast_access:
+        main_message += '\nEnter "4" to hunt the Three-Handed Beast\n'
+
     # Display the menu and get the player's choice.
     game_state = input(main_message)
 
     # Validate the player's choice.
-    while game_state not in VALID_MAIN_CHOICES:
+    valid_choices = VALID_MAIN_CHOICES.copy()
+
+    if has_beast_access:
+        valid_choices.append("4")
+
+    while game_state not in valid_choices:
         game_state = input(MAIN_REPEAT_MESSAGE)
 
     # Return the validated choice to game.py.

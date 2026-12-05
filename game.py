@@ -17,7 +17,7 @@ from town import chose_what_to_do
 from store import shop
 from inn import rest
 from battle_ground import battle
-
+from three_handed_beast import battle_three_handed_beast
 
 def you_win(player: Player):
     print(f"\nCongratulations, {player.name}!")
@@ -41,6 +41,8 @@ def main():
             battle(player)
         elif game_state == "3": 
             rest(player)
+        elif game_state == "4":
+            battle_three_handed_beast(player)
         elif game_state == "exit": 
             print("Thanks for playing. Sorry to see you leave!")
             input("Press Enter to exit...")
