@@ -1,18 +1,26 @@
 import random
-
+import sys
 def battle_three_handed_beast(player):
 
     rock_arm_hp = 3
     paper_arm_hp = 3
     scissors_arm_hp = 3
-
+    is_blinded = False
+    is_bleeding = False
     beast_alive = True
 
     print("\nA terrible roar shakes the land!")
     print("The Three-Handed Beast emerges!")
+    print(f"\nYour Health: {player.health}")
 
     while beast_alive:
-
+        
+        if is_bleeding:
+            print("You lose 1 HP from bleeding.")
+            player.health = max(0, player.health - 1)
+            is_bleeding = False
+      
+   
         print("\nTHREE-HANDED BEAST")
         print("-------------------")
 
@@ -58,15 +66,83 @@ def battle_three_handed_beast(player):
             print("\nIt's a tie!")
 
         elif (
-             (player_choice == "1" and enemy_choice == 3)
-            or (player_choice == "2" and enemy_choice == 1)
-            or (player_choice == "3" and enemy_choice == 2)
+        (player_choice == "1" and enemy_choice == 3)
+        or (player_choice == "2" and enemy_choice == 1)
+        or (player_choice == "3" and enemy_choice == 2)
 ):
             print("\nYou win the clash!")
 
+            if active_arm == "Rock Arm":
+                rock_arm_hp -= 1
+                print(f"Rock Arm HP is now {rock_arm_hp}")
+                if rock_arm_hp <= 0:
+                    print("\nThe Rock Arm has been severed!")
+                
+            elif active_arm == "Paper Arm":
+                paper_arm_hp -= 1
+                print(f"Paper Arm HP is now {paper_arm_hp}")
+                if paper_arm_hp <= 0:
+
+                    print("\nThe Paper Arm has been severed!")
+            elif active_arm == "Scissors Arm":
+                scissors_arm_hp -= 1
+                print(f"Scissors Arm HP is now {scissors_arm_hp}")
+                if scissors_arm_hp <= 0:
+                    print("\nThe Scissors Arm has been severed!")
+
         else:
             print("\nYou lose the clash!")
-    
-        input("\nPress Enter to continue...")
+            
+            if active_arm == "Rock Arm":
+                print("The Rock Arm crushes you!")
+                player.health = max(0, player.health - 3)
 
-        beast_alive = False
+            elif active_arm == "Paper Arm":
+                print("The Paper Arm wraps around your face!")
+                print("You are blinded!")
+                is_blinded = True
+
+            if active_arm == "Scissors Arm":
+                print("The Scissors Arm slices deep!")
+                print("You are bleeding!")
+                is_bleeding = True
+
+        input("\nPress Enter to continue...")
+        print()
+        print()
+        print()
+        print()
+        print()
+        if player.health <= 0:
+            print("\nYou collapse before the Three-Handed Beast.")
+            print("The beast has defeated you.")
+            print("\nGAME OVER")
+
+            input("\nPress Enter to exit...")
+            sys.exit()
+
+            beast_alive = False
+        if (
+            rock_arm_hp <= 0
+            and paper_arm_hp <= 0
+            and scissors_arm_hp <= 0
+):
+            print("\nThe final arm crashes to the ground.")
+
+            print("\nThe Three-Handed Beast lets out one last roar.")
+
+            print("\nThe creature collapses.")
+
+            print("\nYou have defeated the legendary Three-Handed Beast!")
+
+            print("\nSECRET ENDING ACHIEVED!")
+            print("\nThe The Land of Ur thanks you for defeating the Beast!")
+
+            input("\nPress Enter to view your ending...")
+
+
+            print("Asscii art here!")
+        
+            sys.exit()
+
+            beast_alive = False
