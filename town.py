@@ -182,7 +182,17 @@ def chose_what_to_do(player: Player) -> str:
     )
 
     if has_beast_access:
-        main_message += '\nEnter "4" to hunt the Three-Handed Beast\n'
+        if has_beast_access:
+            main_message += (
+        "\n"
+        "=====================================\n"
+        " SECRET QUEST UNLOCKED\n"
+        "=====================================\n"
+        "The legendary Three-Handed Beast\n"
+        "awaits a worthy challenger.\n\n"
+        'Enter "4" to hunt the Beast.\n'
+        "=====================================\n"
+    )
 
     # Display the menu and get the player's choice.
     game_state = input(main_message)
