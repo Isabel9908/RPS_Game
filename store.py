@@ -116,10 +116,7 @@ def shop(player: Player):
       |      | o        |                       |
       |      |          |                       |
       |______|__________|_______________________|
-      |  []  []  []  []  []  []  []  []  []  [] |
-      |_________________________________________|
-          |   |   |   |   |   |   |   |   |
-      ____|___|___|___|___|___|___|___|___|______
+      
     """)
 
 
@@ -288,6 +285,29 @@ def shop(player: Player):
                 player.pay_gold(PET_PRICE)
                 player.pet = Pet(pet_name, pet_health, pet_min_damage, pet_max_damage)
                 print("You now have a cute companion to explore and fight!")
+
+                # ASCIII for puppy
+                if pet_choice == "1":
+                    puppy = r"""
+                                     / \     / \
+                                    (   \___/   )
+                                    (  ●     ●  )
+                                    (     ᴥ     )
+                                     (  \___/  )
+                 """
+                    print(puppy)
+
+
+                #ASCIII for kitten
+                elif pet_choice == "2":
+                    pet = r"""
+                                        /\_/\
+                                       ( o.o )
+                                        > ^ <
+                """
+                    print(pet)
+
+
             else:
                 print("You do not have enough gold.")
 
@@ -306,6 +326,17 @@ def shop(player: Player):
                 player.pet.min_damage += 2
                 player.pet.max_damage += 2
                 print("Your pet is now grown up and has a higher attack damage.")
+
+                #ASCIII for prt treat
+                treat = r"""
+                                   @@@@@  @@@@@  @@@@@    @    @@@@@
+                                     @    @   @  @       @ @     @
+                                     @    @@@@@  @@@@@  @   @    @
+                                     @    @  @   @      @@@@@    @
+                                     @    @   @  @@@@@  @   @    @
+                    """
+                print(treat)
+
             else:
                 print("You do not have enough gold.")
 
@@ -320,6 +351,17 @@ def shop(player: Player):
             elif player.money >= SHINY_COLLAR_PRICE:
                 player.pay_gold(SHINY_COLLAR_PRICE)
                 player.pet.has_shiny_collar = True
+
+                #ASCIII for collar
+                collar = r"""
+                                  ✧  ♦️  ✧  ♦️  ✧
+                                 /================\
+                                 \________________/
+                    """
+                print(collar)
+
+
+
                 if player.pet.has_shiny_collar and player.pet.has_pet_glasses:
                     print("Your pet looks the coolest pet in the world of Ur")
                 else:
@@ -341,6 +383,23 @@ def shop(player: Player):
                 player.pet.max_health += 4
                 player.pet.health += 4
                 print("Your pets health has gone up by 4.")
+
+                #ASCIII for pet armor
+                pet_armor = r"""
+                                          __________                                                      
+                                         /  _______  \
+                                        /  /       \  \
+                                        |  |  ___  |  |
+                                        |  | |___| |  |
+                                        |  |_______|  |
+                                         \    ___    /
+                                          \_________/
+                                          /  /   \  \
+                                         /__/     \__\
+                    """
+                print(pet_armor)
+
+
             else:
                 print("You do not have enough gold.")
 
@@ -355,6 +414,16 @@ def shop(player: Player):
             elif player.money >= PET_GLASSES_PRICE:
                 player.pay_gold(PET_GLASSES_PRICE)
                 player.pet.has_pet_glasses = True
+
+                #ASCIII for prt glasses
+                pet_glasses = r"""
+                                      .-----.   .-----.
+                                     (       )-(       )
+                                      '-----'   '-----'
+                         """
+                print(pet_glasses)
+
+
                 if player.pet.has_shiny_collar and player.pet.has_pet_glasses:
                     print("Your pet looks the coolest pet in the world of Ur")
                 else:

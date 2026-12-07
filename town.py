@@ -124,14 +124,85 @@ def display_stats(player: Player):
 
         if player.pet is not None:
             print(f"- {player.pet.name}")
+
+            # ASCIII for puppy
+            if player.pet.name == "Puppy":
+                puppy = r"""
+                                  / \     / \
+                                 (   \___/   )
+                                 (  ●     ●  )
+                                 (     ᴥ     )
+                                  (  \___/  )
+                """
+                print(puppy)
+            
+            
+             #ASCIII for kitten
+            elif player.pet.name == "Kitten":
+                pet = r"""
+                                        /\_/\
+                                        ( o.o )
+                                         > ^ <
+                """
+                print(pet)
+
             if player.pet.has_treat:
                 print("  - Pet Treat (grown up)")
+
+            #ASCIII for prt treat
+            treat = r"""
+                                  @@@@@  @@@@@  @@@@@    @    @@@@@
+                                    @    @   @  @       @ @     @
+                                    @    @@@@@  @@@@@  @   @    @
+                                    @    @  @   @      @@@@@    @
+                                    @    @   @  @@@@@  @   @    @
+                                 """
+            print(treat)   
+
             if player.pet.has_shiny_collar:
                 print("  - Shiny Collar")
+
+                #ASCIII for collar
+                collar = r"""
+                                         ✧  ♦️  ✧  ♦️  ✧
+                                        /================\
+                                        \________________/
+                                    """
+                print(collar)
+
+
             if player.pet.has_pet_armor:
                 print("  - Pet Armor")
+
+                 #ASCIII for pet armor
+                pet_armor = r"""
+                                               __________                                                      
+                                              /  _______  \
+                                             /  /       \  \
+                                             |  |  ___  |  |
+                                             |  | |___| |  |
+                                             |  |_______|  |
+                                              \    ___    /
+                                               \_________/
+                                               /  /   \  \
+                                              /__/     \__\
+                                    """
+                print(pet_armor)
+
+
+
             if player.pet.has_pet_glasses:
                 print("  - Cool Pet Glasses")
+
+                #ASCIII for prt glasses
+                pet_glasses = r"""
+                                                  .-----.   .-----.
+                                                 (       )-(       )
+                                                  '-----'   '-----'
+                            """
+                print(pet_glasses)
+
+
 
     # Pause before returning to the town menu.
     input("\nPress Enter to continue...")
