@@ -7,9 +7,8 @@ def battle_three_handed_beast(player):
     paper_arm_hp = 35
     scissors_arm_hp = 45
     is_blinded = False
-    is_bleeding = False
     beast_alive = True
-
+    bleed_turns = 0
     print("\nYou follow a distant roar into the wilderness...")
 
     print("\nThe farther you travel, the larger the footprints become.")
@@ -60,10 +59,11 @@ def battle_three_handed_beast(player):
 
     while beast_alive:
         
-        if is_bleeding:
+        if bleed_turns > 0:
             print("You lose 1 HP from bleeding.")
             player.health = max(0, player.health - 1)
-            is_bleeding = False
+            bleed_turns -= 1
+            print(f"Bleeding turns remaining: {bleed_turns}")
       
    
         print("\nTHREE-HANDED BEAST")
@@ -185,17 +185,18 @@ def battle_three_handed_beast(player):
             
             if active_arm == "Rock Arm":
                 print("The Rock Arm crushes you!")
-                player.health = max(0, player.health - 3)
+                player.health = max(0, player.health - 10)
 
             elif active_arm == "Paper Arm":
                 print("The Paper Arm wraps around your face!")
                 print("You are blinded!")
+                player.health = max(0, player.health - 4)
                 is_blinded = True
-
             elif active_arm == "Scissors Arm":
                 print("The Scissors Arm slices deep!")
+                player.health = max(0, player.health - 5)
                 print("You are bleeding!")
-                is_bleeding = True
+                bleed_turns = 3
 
         input("\nPress Enter to continue...")
         print()
@@ -208,7 +209,7 @@ def battle_three_handed_beast(player):
             print("The beast has defeated you.")
             print(r"""
                /\___/\
-              ( x   x )
+              ( o   o )
               /   v   \
          ____/| /\ /\ |\____
         /     | \/ \/ |     \
@@ -279,6 +280,13 @@ Awaiting the next challenger.
  ███████║███████╗██║  ██║   ██║   ███████╗██║  ██║
  ╚══════╝╚══════╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝
 """)
+            print(r"""
+               /\___/\
+              ( X   X )
+              /   ~   \
+         ____/| /\ /\ |\____
+        /     | \/ \/ |     \
+  \/\/\/       \/\/\/       \/\/\/""")
             print("Thank You For Playing!")
             sys.exit()
 
