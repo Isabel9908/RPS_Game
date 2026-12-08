@@ -3,9 +3,9 @@ import sys
 def battle_three_handed_beast(player):
    
     
-    rock_arm_hp = 50
+    rock_arm_hp = 40
     paper_arm_hp = 35
-    scissors_arm_hp = 45
+    scissors_arm_hp = 30
     is_blinded = False
     beast_alive = True
     bleed_turns = 0
